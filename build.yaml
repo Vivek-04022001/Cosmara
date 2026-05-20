@@ -1,0 +1,12 @@
+targets:
+  $default:
+    builders:
+      # ── Riverpod Code Generator ─────────────────────────────────────────
+      # Processes @riverpod annotations → generates *.g.dart provider files.
+      # Run during development: dart run build_runner watch -d
+      # Run for CI:             dart run build_runner build --delete-conflicting-outputs
+      riverpod_generator:
+        options:
+          # Generates keepAlive: false by default on all providers.
+          # Override per-provider with @Riverpod(keepAlive: true).
+          riverpod_version: 2

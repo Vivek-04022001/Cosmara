@@ -1,0 +1,39 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'app_router.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+String _$appRouterHash() => r'4414b879341538c9b494cf218ac770cf420f3077';
+
+/// Provides the app's [GoRouter] instance as a Riverpod-managed singleton.
+///
+/// Why a provider instead of a global constant?
+///   - Testable: inject a test router with overrides in widget tests
+///   - Reactive: later phases add a `redirect` callback that watches
+///     an authStateProvider — impossible with a plain global
+///   - Lifecycle: Riverpod disposes the router when the scope is destroyed
+///
+/// The `keepAlive: true` is intentional — the router must survive for the
+/// entire app lifetime. Without it, GoRouter would be recreated on every
+/// ref.invalidate(), dropping navigation history.
+///
+/// Copied from [appRouter].
+@ProviderFor(appRouter)
+final appRouterProvider = Provider<GoRouter>.internal(
+  appRouter,
+  name: r'appRouterProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$appRouterHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef AppRouterRef = ProviderRef<GoRouter>;
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
